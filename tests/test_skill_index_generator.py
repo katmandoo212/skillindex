@@ -147,7 +147,7 @@ class TestGenerateHtml:
         skills = [Skill(name="Test Skill", description="A test")]
 
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         assert "<!DOCTYPE html>" in content
@@ -163,7 +163,7 @@ class TestGenerateHtml:
         ]
 
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         # Check that Alpha appears before Zebra in the output
@@ -179,7 +179,7 @@ class TestGenerateHtml:
         ]
 
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         assert 'href="file:///' in content
@@ -191,7 +191,7 @@ class TestGenerateHtml:
         skills = [Skill(name="Test", description="Test")]
 
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         assert "<style>" in content
@@ -202,7 +202,7 @@ class TestGenerateHtml:
         skills: list[Skill] = []
 
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         assert "<!DOCTYPE html>" in content
@@ -226,7 +226,7 @@ class TestIntegration:
 
         skills = scan_skills_directory(tmp_path)
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         assert output_path.exists()
         content = output_path.read_text()
@@ -283,7 +283,7 @@ class TestIntegration:
 
         skills = scan_skills_directory(tmp_path)
         output_path = tmp_path / "skill_index.html"
-        generate_html(skills, output_path)
+        generate_html(skills, output_path=output_path)
 
         content = output_path.read_text()
         # Verify file:/// URI is present
