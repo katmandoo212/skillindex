@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init:*)",
+      "Bash(python -m pytest:*)",
+      "Bash(uv pip install:*)",
+      "Bash(uv:*)",
+      "Bash(python -m:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)",
+      "Bash(mypy:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
